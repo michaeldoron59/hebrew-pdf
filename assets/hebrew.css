@@ -1,0 +1,149 @@
+/* Hebrew Markdown PDF stylesheet
+   Replicates https://dorpascal.com/hebrew-markdown/ */
+
+@page {
+  size: A4;
+  margin: 20mm;
+}
+
+html {
+  direction: rtl;
+}
+
+body {
+  font-family: 'Inter', 'Noto Sans Hebrew', 'David', -apple-system, BlinkMacSystemFont,
+               'Segoe UI', 'Arial Hebrew', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #000;
+  background: #fff;
+  direction: rtl;
+  text-align: right;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  margin-top: 1.5em;
+  margin-bottom: 0.75em;
+  color: #000;
+  page-break-after: avoid;
+}
+h1 { font-size: 2em;    border-bottom: 1px solid #ccc; padding-bottom: 0.3em; }
+h2 { font-size: 1.5em;  border-bottom: 1px solid #ccc; padding-bottom: 0.3em; }
+h3 { font-size: 1.25em; }
+h4 { font-size: 1em; }
+h5 { font-size: 0.9em; color: #333; }
+h6 { font-size: 0.85em; color: #555; }
+
+/* Paragraphs */
+p {
+  margin: 0 0 1.25em 0;
+}
+
+/* Links */
+a {
+  color: #0070f3;
+  text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+/* Lists — RTL: indent on the right */
+ul, ol {
+  margin: 1.25em 0;
+  padding-right: 1.5em;
+  padding-left: 0;
+  direction: rtl;
+  text-align: right;
+}
+li {
+  margin-bottom: 0.5em;
+}
+li > ul, li > ol {
+  margin: 0.25em 0;
+}
+
+/* Blockquote — border on the right (RTL) */
+blockquote {
+  border-right: 4px solid #0070f3;
+  border-left: none;
+  padding: 0.8em 1.4em;
+  background-color: #f7f9fc;
+  margin: 1.25em 0;
+  color: #333;
+  page-break-inside: avoid;
+}
+blockquote p:last-child { margin-bottom: 0; }
+
+/* Code — force LTR inside RTL document */
+code, pre {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  background-color: #f7f9fc;
+  border-radius: 4px;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+code {
+  padding: 0.15em 0.4em;
+  font-size: 0.9em;
+}
+pre {
+  padding: 1.2em;
+  margin: 1.25em 0;
+  overflow-x: auto;
+  text-align: left;
+  page-break-inside: avoid;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+pre code {
+  padding: 0;
+  background: transparent;
+  font-size: 0.9em;
+}
+
+/* Tables — RTL */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  direction: rtl;
+  page-break-inside: avoid;
+}
+th, td {
+  padding: 0.8em 1.2em;
+  border: 1px solid #ccc;
+  text-align: right;
+}
+th {
+  background-color: #f7f9fc;
+  font-weight: 600;
+}
+
+/* Horizontal rule */
+hr {
+  border: 0;
+  border-top: 1px solid #ccc;
+  margin: 2em 0;
+}
+
+/* Images */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1em auto;
+}
+
+/* Inline emphasis */
+strong { font-weight: 700; }
+em     { font-style: italic; }
+
+/* Keep numbers and English inline runs visually correct */
+.ltr, [dir="ltr"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
